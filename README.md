@@ -10,16 +10,37 @@
 
 ## 开发
 
-React + TypeScript + Vite。Node.js >= 22.12。当前环境提供 pnpm，使用 pnpm 锁文件保证安装一致；package.json 中的脚本仍可用 npm 执行。
+本地工程目录：`D:/桌面/QuestionArchive`。该目录包含从 GitHub 获取的源代码、Git 历史和整理后的 V1.0 文档。先在本地修改和验证，再提交并推送。
+
+整合前的桌面文档保存在 `.local-backups/original-documents-20261210/`，仅供本地核对，已从 Git 和网站产物中排除。
+
+React + TypeScript + Vite。Node.js >= 22.12，CI 使用 Node.js 24。使用 pnpm 11.25.0 和锁文件保证安装一致。
 
 ```sh
-corepack enable
-pnpm install --frozen-lockfile
+cd D:/桌面/QuestionArchive
+npx --yes pnpm@11.25.0 install --frozen-lockfile
+# 已安装 pnpm 11.25.0 时，后续命令可直接执行：
 pnpm dev
 pnpm typecheck
 pnpm build
 pnpm preview
 ```
+
+未单独安装 pnpm 时，可使用 `npx --yes pnpm@11.25.0 dev`、`npx --yes pnpm@11.25.0 build` 等等价命令。本地开发地址为 http://127.0.0.1:5173/QuestionArchive/ ，生产预览地址为 http://127.0.0.1:4173/QuestionArchive/ 。
+
+## V1.0 产品边界
+
+| 项目 | 决策 |
+|---|---|
+| 数据保存 | IndexedDB，本地优先，不自动跨设备同步 |
+| 备份恢复 | 手动备份与恢复 |
+| 编辑方式 | 问题、观点、资料、结论分区编辑 |
+| AI 功能 | 手动记录对话，不接入 AI API |
+| 导出 | Markdown、PDF、PNG |
+| 后端 | 不建设登录或业务后端 |
+| 部署 | GitHub 管理代码，GitHub Actions 构建，GitHub Pages 托管 |
+
+当前只完成基础介绍页和部署；上述档案功能仍待分模块开发。清理浏览器站点数据可能造成数据丢失，产品应提供备份提醒。
 
 ## 部署到 GitHub Pages
 
@@ -36,5 +57,15 @@ pnpm preview
 ## 文档
 
 `docs/` 保存 V1.0 产品基线，并根据用户最新决定更新为 GitHub Pages 部署。本工程使用 pnpm 并提交锁文件；部署规则以本 README、docs/DEPLOYMENT.md 和 Pages workflow 为准。
+
+- [PRD](docs/PRD.md)：产品范围与功能
+- [DESIGN_SPEC](docs/DESIGN_SPEC.md)：视觉方向
+- [DESIGN_TOKENS](docs/DESIGN_TOKENS.md)：设计变量
+- [COMPONENT_SPEC](docs/COMPONENT_SPEC.md)：组件交互
+- [PAGE_CONTENT](docs/PAGE_CONTENT.md)：页面文案
+- [TECH_SPEC](docs/TECH_SPEC.md)：架构与数据模型
+- [ACCEPTANCE](docs/ACCEPTANCE.md)：验收标准
+- [DEPLOYMENT](docs/DEPLOYMENT.md)：GitHub Pages 部署
+- [AGENTS](AGENTS.md)：编码代理规则
 
 部署现状和未完成的验证见 [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md)。用户档案、附件、备份和密钥不得进入 Git 或部署产物。

@@ -15,5 +15,13 @@
     "docs/TECH_SPEC.md"
   ],
   "scope": "8 core documents consolidated; 2 bounded implementation specifications added",
-  "status": "Documentation baseline only; application initialization and deployment not yet performed"
+  "status": "Application foundation initialized and deployed to GitHub Pages; V1.0 product features remain in development",
+  "hosting": {
+    "provider": "GitHub Pages",
+    "workflow": ".github/workflows/pages.yml",
+    "production_branch": "main",
+    "development_branch": "dev",
+    "base_path": "/QuestionArchive/",
+    "url": "https://guanyunshang.github.io/QuestionArchive/"
+  }
 }

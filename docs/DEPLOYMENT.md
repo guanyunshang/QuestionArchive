@@ -4,7 +4,7 @@
 
 ## 平台与分支
 
-- 本地工程：C:/Users/YS/Documents/ChatGPT/问题档案馆。
+- 本地工程：D:/桌面/QuestionArchive。先下载 GitHub 最新代码，与已有说明文档整合；本地验证后提交，再推送远程仓库。
 - GitHub：https://github.com/guanyunshang/QuestionArchive ，保存源代码、提交和版本。
 - GitHub Actions：安装锁定依赖、检查 TypeScript、生产构建、上传并发布 dist。
 - GitHub Pages：https://guanyunshang.github.io/QuestionArchive/ 。

@@ -3,7 +3,7 @@
 测试状态：PASS / FAIL / BLOCKED / NOT TESTED。
 
 ## 1. 基础架构
-- [ ] npm install、npm run dev、npm run build 正常。
+- [ ] pnpm install --frozen-lockfile、pnpm dev、pnpm build 正常。
 - [ ] TypeScript 检查通过。
 - [ ] 控制台无严重错误。
 - [ ] 所有路由可访问，刷新后正常。
@@ -68,7 +68,7 @@
 ## 9. 部署验收
 - [ ] GitHub 仓库正常，main 可构建。
 - [ ] GitHub Pages 自动部署和 HTTPS 正常。
-- [ ] SPA 刷新路由正常。
+- [ ] /QuestionArchive/ 资源路径正确；引入 HashRouter 后 /QuestionArchive/#/... 路由刷新正常。
 - [ ] 生产环境字体、图片和 IndexedDB 正常。
 - [ ] 更新后本地数据仍存在。
 - [ ] 仓库不含用户备份、数据库或密钥。
