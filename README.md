@@ -26,7 +26,7 @@ pnpm preview
 - 源仓库：https://github.com/guanyunshang/QuestionArchive
 - 先读取远程分支，确认仓库现有内容后再推送；禁止覆盖既有历史。
 - Vercel 导入该仓库，Framework Preset 选择 Vite，Root Directory 使用仓库根目录。
-- 安装：`pnpm install --frozen-lockfile`；构建：`pnpm run build`；输出：`dist`。
+- 安装：`npx --yes pnpm@11.25.0 install --frozen-lockfile`；构建：`npx --yes pnpm@11.25.0 run build`；输出：`dist`。显式固定 pnpm 版本，避免平台自带版本与锁文件不匹配。
 - 配置见 `vercel.json`；生产分支设为 `main`，后续 `dev` 推送用于预览。
 - 首次部署后验证首页、深层路径刷新、静态资源以及自动部署；建立第二个已验证版本后测试回滚。
 
