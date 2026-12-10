@@ -15,7 +15,7 @@
     "docs/TECH_SPEC.md"
   ],
   "scope": "8 core documents consolidated; 2 bounded implementation specifications added",
-  "status": "Application foundation initialized and deployed to GitHub Pages; V1.0 product features remain in development",
+  "status": "V1.0 first implementation: local archive workspace, structured editing, exports and transactional backup restore; verification details in docs/TEST_REPORT.md",
   "hosting": {
     "provider": "GitHub Pages",
     "workflow": ".github/workflows/pages.yml",
@@ -23,5 +23,7 @@
     "development_branch": "dev",
     "base_path": "/QuestionArchive/",
     "url": "https://guanyunshang.github.io/QuestionArchive/"
-  }
+  },
+  "implementation_version": "1.0.0",
+  "verification_report": "docs/TEST_REPORT.md"
 }

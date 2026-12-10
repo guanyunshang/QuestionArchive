@@ -15,7 +15,7 @@
 
 ## 构建和发布
 
-Node.js 24，pnpm 11.25.0，React + TypeScript + Vite。
+Node.js 24.15+ LTS，pnpm 11.25.0，React + TypeScript + Vite。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -33,7 +33,7 @@ Vite base 为 `/QuestionArchive/`，本地预览访问 http://127.0.0.1:4173/Que
 
 GitHub Pages 不提供应用级 SPA rewrite。后续 React Router 使用 HashRouter，链接形如 `/QuestionArchive/#/archives`，刷新由静态首页接管。不得假定 `/QuestionArchive/archives` 返回首页。
 
-当前只有品牌介绍页，尚未实现产品路由。页面内 `#about` 为介绍段落锚点，未来引入 HashRouter 时相应调整。
+九个产品页面已使用 HashRouter。详情目录通过按钮在页内滚动，不占用路由 hash。
 
 ## 验证与回滚
 
