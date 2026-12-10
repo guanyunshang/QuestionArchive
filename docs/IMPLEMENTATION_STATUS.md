@@ -9,7 +9,7 @@
 - React / TypeScript / Vite 最小品牌介绍页；页面明确标注正在建设。
 - 根据用户最新要求改用 GitHub Pages，移除 vercel.json，更新部署与产品文档。
 - 通过 GitHub API 成功启用 Pages（HTTP 201），发布来源为 workflow。
-- GitHub 返回站点地址 https://guanyunshang.github.io/QuestionArchive/ ，尚待第一次部署后验证可访问。
+- GitHub Pages 已发布：https://guanyunshang.github.io/QuestionArchive/ 。
 - Vite base 与首页链接适配 /QuestionArchive/，未来产品路由使用 HashRouter。
 - Pages 工作流：main 构建并发布；dev 和 PR 只构建检查。
 
@@ -19,7 +19,9 @@
 - 构建后 JS、CSS、favicon 路径均包含 /QuestionArchive/。
 - 原基础页已在本地 Edge 检查 1440、768、390、360px，无横向溢出或页面运行错误。
 - 改为 Pages 路径后再验证 1440、360px：PASS；首页链接、刷新、favicon、JS/CSS 子路径及控制台检查通过。
-- GitHub Pages 首次构建、线上首页及资源：等待推送后验证。
+- GitHub Actions dev 构建：PASS，运行 48581019822。
+- GitHub Actions main 首次发布：PASS，手动触发运行 48581582594，提交 16be11f。
+- 线上 Edge 验证：PASS，HTTPS 首页返回 200；JS/CSS/favicon、首页链接、刷新、1440/360px 布局及控制台检查通过。
 - 回滚演练：尚未执行。
 
 ## 范围
