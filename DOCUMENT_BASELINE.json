@@ -1,0 +1,19 @@
+{
+  "project": "QUESTION ARCHIVE",
+  "baseline": "V1.0",
+  "document_count": 10,
+  "documents": [
+    "AGENTS.md",
+    "README.md",
+    "docs/ACCEPTANCE.md",
+    "docs/COMPONENT_SPEC.md",
+    "docs/DEPLOYMENT.md",
+    "docs/DESIGN_SPEC.md",
+    "docs/DESIGN_TOKENS.md",
+    "docs/PAGE_CONTENT.md",
+    "docs/PRD.md",
+    "docs/TECH_SPEC.md"
+  ],
+  "scope": "8 core documents consolidated; 2 bounded implementation specifications added",
+  "status": "Documentation baseline only; application initialization and deployment not yet performed"
+}
