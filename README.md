@@ -6,7 +6,7 @@
 
 ## 当前阶段
 
-部署底座初始化。当前页面为建设中的品牌介绍页，尚未实现档案、编辑、存储、备份或导出功能。先验证 GitHub → Vercel 链路，再按模块开发。
+部署底座初始化。当前页面为建设中的品牌介绍页，尚未实现档案、编辑、存储、备份或导出功能。代码先保存到本地，验证后推送 GitHub，由 GitHub Actions 构建并发布到 GitHub Pages。
 
 ## 开发
 
@@ -21,17 +21,20 @@ pnpm build
 pnpm preview
 ```
 
-## 部署到 Vercel
+## 部署到 GitHub Pages
 
 - 源仓库：https://github.com/guanyunshang/QuestionArchive
 - 先读取远程分支，确认仓库现有内容后再推送；禁止覆盖既有历史。
-- Vercel 导入该仓库，Framework Preset 选择 Vite，Root Directory 使用仓库根目录。
-- 安装：`npx --yes pnpm@11.25.0 install --frozen-lockfile`；构建：`npx --yes pnpm@11.25.0 run build`；输出：`dist`。显式固定 pnpm 版本，避免平台自带版本与锁文件不匹配。
-- 配置见 `vercel.json`；生产分支设为 `main`，后续 `dev` 推送用于预览。
-- 首次部署后验证首页、深层路径刷新、静态资源以及自动部署；建立第二个已验证版本后测试回滚。
+- 站点地址：https://guanyunshang.github.io/QuestionArchive/
+- 仓库 Settings → Pages → Source 使用 GitHub Actions。
+- 自动发布配置：`.github/workflows/pages.yml`；Node.js 24，pnpm 11.25.0，锁文件安装，输出 `dist`。
+- 推送 `main` 自动构建、发布；`dev` 和面向 `main` 的 Pull Request 只执行构建检查，不发布预览站点。
+- `vite.config.ts` 的 `base` 固定为 `/QuestionArchive/`。本地开发及预览也使用此路径。
+- 后续 React Router 页面采用 HashRouter，例如 `/QuestionArchive/#/archives`，保证静态托管刷新可用；当前只有首页，没有实现档案路由。
+- 回滚使用 `git revert` 撤销生产变更并推送 main，触发重新发布。不要 force-push 或重写共享历史。
 
 ## 文档
 
-`docs/` 保留用户提供的 V1.0 产品基线。原始部署文档中的 npm 安装命令为初始化建议，本工程选择 pnpm 并提交锁文件；部署命令以本 README 和 vercel.json 为准。
+`docs/` 保存 V1.0 产品基线，并根据用户最新决定更新为 GitHub Pages 部署。本工程使用 pnpm 并提交锁文件；部署规则以本 README、docs/DEPLOYMENT.md 和 Pages workflow 为准。
 
 部署现状和未完成的验证见 [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md)。用户档案、附件、备份和密钥不得进入 Git 或部署产物。

@@ -6,7 +6,7 @@ function App() {
   return (
     <div className="page">
       <header className="masthead">
-        <a className="brand" href="/" aria-label="问题档案馆首页"><span className="monogram">Q.</span><span>QUESTION<br />ARCHIVE</span></a>
+        <a className="brand" href={import.meta.env.BASE_URL} aria-label="问题档案馆首页"><span className="monogram">Q.</span><span>QUESTION<br />ARCHIVE</span></a>
         <span className="edition">问题档案馆 · THE ART OF QUESTIONING</span>
       </header>
       <main>

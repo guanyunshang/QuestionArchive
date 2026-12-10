@@ -67,7 +67,7 @@
 
 ## 9. 部署验收
 - [ ] GitHub 仓库正常，main 可构建。
-- [ ] Vercel 自动部署和 HTTPS 正常。
+- [ ] GitHub Pages 自动部署和 HTTPS 正常。
 - [ ] SPA 刷新路由正常。
 - [ ] 生产环境字体、图片和 IndexedDB 正常。
 - [ ] 更新后本地数据仍存在。

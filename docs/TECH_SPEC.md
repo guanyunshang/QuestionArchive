@@ -1,7 +1,7 @@
 # QUESTION ARCHIVE — TECH_SPEC V1.0
 
 ## 1. 技术选型
-React + TypeScript + Vite；React Router；CSS Modules + CSS Variables；Lucide React；Dexie.js + IndexedDB；Tiptap；Recharts；Markdown 序列化方案；支持中文字体嵌入的 PDF 方案；html-to-image；JSZip；date-fns；GitHub；Vercel。具体依赖版本初始化时锁定并测试。V1.0 不需要业务后端、登录、云数据库或 AI API。
+React + TypeScript + Vite；React Router；CSS Modules + CSS Variables；Lucide React；Dexie.js + IndexedDB；Tiptap；Recharts；Markdown 序列化方案；支持中文字体嵌入的 PDF 方案；html-to-image；JSZip；date-fns；GitHub；GitHub Pages。具体依赖版本初始化时锁定并测试。V1.0 不需要业务后端、登录、云数据库或 AI API。
 
 ## 2. 架构原则
 UI → Feature/Service → Repository → Dexie.js / IndexedDB。页面不直接散落操作 IndexedDB，统一经 Repository/Service 层。导出和备份服务从本地数据库读取数据。
@@ -179,4 +179,4 @@ Markdown 按背景、初始观点、子问题、资料、观点、AI 对话、�
 列表按需分页或虚拟滚动；图片按需加载；检查存储配额并处理 QuotaExceededError；校验导入文件；富文本展示防止脚本注入；不执行用户输入 HTML/JS；校验外链协议；不在日志输出用户内容；不将用户档案发送第三方或提交 Git。
 
 ## 11. 部署
-GitHub 管理代码，Vercel 构建静态网站。配置 SPA 回退、HTTPS、正确 Vite base 路径和生产构建测试。部署不得清空 IndexedDB。
+代码先保存在本地，再由 GitHub 管理；GitHub Actions 构建，GitHub Pages 托管静态网站。Vite base 为 `/QuestionArchive/`，后续 React Router 使用 HashRouter，保证静态托管页面刷新可用。验证 HTTPS、资源路径和生产构建；不依赖服务端 SPA rewrite。部署不得清空 IndexedDB。
